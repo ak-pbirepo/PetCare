@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preethi Pet Care – Bengaluru</title>
+  <meta name="description" content="Preethi Pet Care – Premium pet boarding, grooming, daycare and more in Bengaluru, Karnataka. Rated 4.9★ by happy pet parents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      color: #2c2c2c;
+      background: #faf8f5;
+      line-height: 1.7;
+      position: relative;
+    }
+    .paw-shadows {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .paw-shadow {
+      position: absolute;
+      width: 96px;
+      height: 96px;
+      opacity: .08;
+      fill: var(--green);
+      filter: blur(.2px);
+    }
+    .paw-a { top: 14%; left: 2.5%; transform: rotate(-14deg); }
+    .paw-b { top: 28%; right: 5%; transform: rotate(16deg); width: 82px; height: 82px; }
+    .paw-c { top: 58%; left: 7%; transform: rotate(8deg); width: 76px; height: 76px; }
+    .paw-d { bottom: 10%; right: 8%; transform: rotate(-20deg); width: 88px; height: 88px; }
+    .paw-e { bottom: 26%; left: 46%; transform: rotate(12deg); width: 66px; height: 66px; opacity: .06; }
+    body > *:not(.paw-shadows) { position: relative; z-index: 1; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ── Design Tokens ── */
+    :root {
+      --green:   #3a6351;
+      --green-lt:#eef3f0;
+      --amber:   #c8893a;
+      --cream:   #faf8f5;
+      --stone:   #f0ece5;
+      --text:    #2c2c2c;
+      --muted:   #7a7870;
+      --radius:  14px;
+      --shadow:  0 4px 24px rgba(58,99,81,.10);
+      --max:     1100px;
+    }
+
+    /* ── Utility ── */
+    .container { max-width: var(--max); margin-inline: auto; padding-inline: 24px; }
+    .tag {
+      display: inline-block;
+      font-size: .72rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--text);
+    }
+    .section-sub {
+      color: var(--muted);
+      font-size: .97rem;
+      max-width: 520px;
+      margin-top: 10px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 30px;
+      border-radius: 50px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all .2s ease;
+      border: none;
+    }
+    .btn-primary { background: var(--green); color: #fff; }
+    .btn-primary:hover { background: #2d5040; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+    .btn-outline:hover { background: var(--green); color: #fff; }
+
+    /* ── Navbar ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(250,248,245,.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(58,99,81,.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 62px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: var(--green);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(58,99,81,.24);
+    }
+    .logo-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.15;
+    }
+    .logo-text span { display: block; font-size: .72rem; font-family: 'DM Sans', sans-serif; font-weight: 300; color: var(--muted); letter-spacing: .05em; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: .88rem;
+      font-weight: 400;
+      color: var(--muted);
+      letter-spacing: .02em;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--green); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; transition: all .3s; }
+
+    /* ── Hero ── */
+    #home {
+      padding-top: 52px;
+      min-height: calc(100svh - 62px);
+      display: flex;
+      align-items: center;
+      background: var(--cream);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 50%, rgba(58,99,81,.06) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 20% 80%, rgba(200,137,58,.05) 0%, transparent 60%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--stone);
+      border: 1px solid rgba(58,99,81,.12);
+      padding: 6px 14px;
+      border-radius: 50px;
+      font-size: .78rem;
+      color: var(--green);
+      font-weight: 500;
+      margin-bottom: 24px;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      line-height: 1.1;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      color: var(--green);
+      font-style: italic;
+    }
+    .hero-p {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 440px;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .hero-stat-row {
+      display: flex;
+      gap: 36px;
+      margin-top: 48px;
+    }
+    .hero-stat strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .hero-stat small { font-size: .78rem; color: var(--muted); }
+    /* Hero visual panel */
+    .hero-visual {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .hero-card-stack {
+      position: relative;
+      width: 340px;
+      height: 400px;
+    }
+    .h-card {
+      position: absolute;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+    .h-card-main {
+      width: 280px;
+      height: 320px;
+      background: var(--green);
+      top: 40px; left: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #fff;
+    }
+    .h-card-float {
+      width: 160px;
+      background: #fff;
+      padding: 16px 18px;
+      top: 0; right: 0;
+      border: 1px solid var(--stone);
+    }
+    .h-card-float2 {
+      width: 150px;
+      background: var(--stone);
+      padding: 14px 16px;
+      bottom: 0; left: 0;
+      border: 1px solid rgba(200,137,58,.2);
+    }
+    .float-label { font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+    .float-val { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 600; color: var(--text); margin-top: 2px; }
+    .stars { color: #f5b840; font-size: .9rem; letter-spacing: 2px; }
+
+    /* ── Section Spacing ── */
+    section { padding: 56px 0; }
+    section:nth-child(even) { background: var(--stone); }
+
+    /* ── About ── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .about-box {
+      width: 300px;
+      height: 360px;
+      background: #dfe8e2;
+      border-radius: var(--radius);
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .about-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    .about-box::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(18,35,29,.62) 0%, rgba(18,35,29,.15) 45%, rgba(18,35,29,0) 70%);
+    }
+    .about-photo-label {
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      color: #fff;
+      z-index: 2;
+      font-size: .83rem;
+      letter-spacing: .02em;
+      line-height: 1.45;
+    }
+    .about-box-accent {
+      position: absolute;
+      width: 300px;
+      height: 360px;
+      border: 2px solid rgba(200,137,58,.35);
+      border-radius: var(--radius);
+      top: 16px; left: 26px;
+    }
+    .about-features { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+    .about-features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: .93rem;
+      color: var(--muted);
+    }
+    .feat-icon {
+      width: 22px; height: 22px;
+      background: var(--green-lt);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    /* ── Services ── */
+    .services-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    #services { padding-bottom: 32px; }
+    .why-section { padding-top: 32px; }
+    .why-header,
+    .contact-header {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+    .services-header .section-sub { margin-inline: auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .service-card {
+      background: #fff;
+      border: 1px solid rgba(58,99,81,.08);
+      border-radius: var(--radius);
+      padding: 24px 20px;
+      transition: all .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--green);
+      opacity: 0;
+      transition: opacity .25s;
+      border-radius: var(--radius);
+      z-index: 0;
+    }
+    .service-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+    .service-card:hover::after { opacity: 1; }
+    .service-card:hover .s-icon-wrap { background: rgba(255,255,255,.15); }
+    .service-card:hover .s-title,
+    .service-card:hover .s-desc { color: #fff; }
+    .service-card > * { position: relative; z-index: 1; }
+    .s-icon-wrap {
+      width: 52px; height: 52px;
+      background: var(--green-lt);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      transition: background .25s;
+    }
+    .s-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.22rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 8px;
+      transition: color .25s;
+    }
+    .s-desc {
+      font-size: .84rem;
+      color: var(--muted);
+      line-height: 1.65;
+      transition: color .25s;
+    }
+
+    /* ── Why Us ── */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .why-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: #fff;
+      border-radius: var(--radius);
+      border: 1px solid rgba(58,99,81,.07);
+    }
+    .why-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      color: var(--green);
+      line-height: 1;
+    }
+    .why-lbl { font-size: .83rem; color: var(--muted); margin-top: 6px; }
+
+    /* ── Contact ── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: start;
+    }
+    .contact-info { display: flex; flex-direction: column; gap: 20px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .ci-icon {
+      width: 44px; height: 44px;
+      background: var(--green-lt);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .ci-label { font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+    .ci-val { font-size: .97rem; color: var(--text); margin-top: 2px; font-weight: 400; }
+    .contact-form {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid rgba(58,99,81,.09);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+    .form-group label { font-size: .78rem; font-weight: 500; color: var(--text); letter-spacing: .03em; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      font-family: 'DM Sans', sans-serif;
+      font-size: .9rem;
+      padding: 11px 14px;
+      border: 1.5px solid #e5e2db;
+      border-radius: 8px;
+      background: var(--cream);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--green); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .form-submit { width: 100%; justify-content: center; }
+
+    /* ── Footer ── */
+    footer {
+      background: #1e3028;
+      color: rgba(255,255,255,.65);
+      padding: 48px 0;
+      text-align: center;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      list-style: none;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+    .footer-links a { font-size: .83rem; color: rgba(255,255,255,.5); transition: color .2s; }
+    .footer-links a:hover { color: #fff; }
+    .footer-divider { width: 40px; height: 1px; background: rgba(255,255,255,.15); margin: 18px auto; }
+    .footer-copy { font-size: .78rem; }
+    .social-links { display: flex; justify-content: center; gap: 14px; margin-top: 16px; }
+    .social-link {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .2s;
+    }
+    .social-link:hover { background: var(--green); border-color: var(--green); }
+
+    /* ── Mobile ── */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .about-visual { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links, .nav-cta .btn { display: none; }
+      .hamburger { display: flex; }
+    }
+    @media (max-width: 580px) {
+      section { padding: 36px 0; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .hero-stat-row { gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="paw-shadows" aria-hidden="true">
+  <svg class="paw-shadow paw-a" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)"/>
+    <ellipse cx="46" cy="20" rx="9" ry="12"/>
+    <ellipse cx="62" cy="20" rx="9" ry="12"/>
+    <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)"/>
+    <ellipse cx="54" cy="58" rx="24" ry="20"/>
+  </svg>
+  <svg class="paw-shadow paw-b" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)"/>
+    <ellipse cx="46" cy="20" rx="9" ry="12"/>
+    <ellipse cx="62" cy="20" rx="9" ry="12"/>
+    <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)"/>
+    <ellipse cx="54" cy="58" rx="24" ry="20"/>
+  </svg>
+  <svg class="paw-shadow paw-c" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)"/>
+    <ellipse cx="46" cy="20" rx="9" ry="12"/>
+    <ellipse cx="62" cy="20" rx="9" ry="12"/>
+    <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)"/>
+    <ellipse cx="54" cy="58" rx="24" ry="20"/>
+  </svg>
+  <svg class="paw-shadow paw-d" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)"/>
+    <ellipse cx="46" cy="20" rx="9" ry="12"/>
+    <ellipse cx="62" cy="20" rx="9" ry="12"/>
+    <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)"/>
+    <ellipse cx="54" cy="58" rx="24" ry="20"/>
+  </svg>
+  <svg class="paw-shadow paw-e" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)"/>
+    <ellipse cx="46" cy="20" rx="9" ry="12"/>
+    <ellipse cx="62" cy="20" rx="9" ry="12"/>
+    <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)"/>
+    <ellipse cx="54" cy="58" rx="24" ry="20"/>
+  </svg>
+</div>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║           NAVIGATION            ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<nav>
+  <div class="container nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="46" cy="20" rx="9" ry="12" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="62" cy="20" rx="9" ry="12" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="54" cy="58" rx="24" ry="20" fill="rgba(255,255,255,.95)"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        Preethi Pet Care
+        <span>Pawsitivley the best care around</span>
+      </div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="tel:+919739200678" class="btn btn-primary" style="padding:10px 22px;font-size:.83rem;">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .73h3a2 2 0 012 1.72c.13 1 .36 1.98.71 2.92a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.91.7A2 2 0 0122 16.92z"/></svg>
+        Call Us
+      </a>
+      <div class="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div id="mob-menu" style="display:none;position:fixed;top:62px;left:0;right:0;background:rgba(250,248,245,.97);backdrop-filter:blur(12px);padding:24px;z-index:99;border-bottom:1px solid #e5e2db;">
+  <ul style="list-style:none;display:flex;flex-direction:column;gap:18px;">
+    <li><a href="#home" onclick="toggleMenu()" style="font-size:1.1rem;color:#2c2c2c;">Home</a></li>
+    <li><a href="#about" onclick="toggleMenu()" style="font-size:1.1rem;color:#2c2c2c;">About Us</a></li>
+    <li><a href="#services" onclick="toggleMenu()" style="font-size:1.1rem;color:#2c2c2c;">Services</a></li>
+    <li><a href="#contact" onclick="toggleMenu()" style="font-size:1.1rem;color:#2c2c2c;">Contact</a></li>
+  </ul>
+</div>
+
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#c8893a"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          Rated 4.9 by pet parents in Bengaluru
+        </div>
+        <h1 class="hero-title">
+          Where Pets Are<br/>
+          <em>Loved, Not Just<br/>Looked After</em>
+        </h1>
+        <p class="hero-p">
+          A trusted haven for your furry family in Bengaluru. We offer boarding, grooming, daycare and more — all with the warmth and care your pet deserves.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a Visit</a>
+          <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+        <div class="hero-stat-row">
+          <div class="hero-stat">
+            <strong>4.9★</strong>
+            <small>Google Rating</small>
+          </div>
+          <div class="hero-stat">
+            <strong>500+</strong>
+            <small>Happy Pets</small>
+          </div>
+          <div class="hero-stat">
+            <strong>5 yrs</strong>
+            <small>Of Experience</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Decorative cards -->
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="h-card h-card-main">
+            <svg width="72" height="72" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Paw print SVG -->
+              <circle cx="50" cy="58" r="22" fill="rgba(255,255,255,.15)"/>
+              <ellipse cx="32" cy="38" rx="9" ry="11" fill="rgba(255,255,255,.25)" transform="rotate(-15 32 38)"/>
+              <ellipse cx="50" cy="32" rx="8" ry="10" fill="rgba(255,255,255,.25)"/>
+              <ellipse cx="68" cy="38" rx="9" ry="11" fill="rgba(255,255,255,.25)" transform="rotate(15 68 38)"/>
+              <ellipse cx="22" cy="54" rx="7" ry="9" fill="rgba(255,255,255,.2)" transform="rotate(-25 22 54)"/>
+              <path d="M50 44 C38 44 30 52 30 62 C30 70 38 76 50 76 C62 76 70 70 70 62 C70 52 62 44 50 44Z" fill="rgba(255,255,255,.25)"/>
+            </svg>
+            <p style="color:rgba(255,255,255,.8);font-size:.85rem;text-align:center;padding:0 20px;line-height:1.5;">We treat every pet like family</p>
+          </div>
+          <div class="h-card h-card-float">
+            <div class="float-label">Our Rating</div>
+            <div class="float-val">4.9 / 5</div>
+            <div class="stars">★★★★★</div>
+          </div>
+          <div class="h-card h-card-float2">
+            <div class="float-label">Pets Cared For</div>
+            <div class="float-val" style="color:var(--green);">500+</div>
+            <div style="font-size:.72rem;color:var(--muted);margin-top:2px;">Happy, healthy pets</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- Visual -->
+      <div class="about-visual">
+        <div class="about-box">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&w=900&q=80" alt="Happy dog enjoying care and companionship" loading="lazy" />
+          <p class="about-photo-label">Our love for animals drives everything we do.</p>
+        </div>
+        <div class="about-box-accent"></div>
+      </div>
+
+      <!-- Content -->
+      <div>
+        <span class="tag">About Us</span>
+        <h2 class="section-title">Passionate Pet Lovers<br/>at Your Service</h2>
+        <p class="section-sub" style="margin-bottom:20px;">
+          Preethi Pet Care was founded on one simple belief — every pet deserves to feel safe, loved, and happy when their family isn't around.
+        </p>
+        <p style="color:var(--muted);font-size:.93rem;line-height:1.8;max-width:500px;">
+          Based in Bengaluru, Karnataka, we have built a reputation as a trusted partner for pet parents across the city. Our team of passionate animal lovers brings years of hands-on experience, gentle handling, and heartfelt care to every pet that walks through our doors.
+        </p>
+        <ul class="about-features">
+          <li>
+            <div class="feat-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Experienced, animal-loving team
+          </li>
+          <li>
+            <div class="feat-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Safe, hygienic and comfortable environment
+          </li>
+          <li>
+            <div class="feat-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Personalized care and supervised playtime
+          </li>
+          <li>
+            <div class="feat-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Parent updates with photos & check-ins
+          </li>
+          <li>
+            <div class="feat-icon">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Flexible timings, open 7 days a week
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-primary" style="margin-top:28px;">Get in Touch</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║            SERVICES             ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <span class="tag">What We Offer</span>
+      <h2 class="section-title">Everything Your Pet Needs,<br/>Under One Roof</h2>
+      <p class="section-sub">From a cosy overnight stay to a fresh grooming session — we've got your pet covered, always.</p>
+    </div>
+    <div class="services-grid">
+
+      <!-- 1 -->
+      <div class="service-card">
+        <div class="s-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/>
+          </svg>
+        </div>
+        <div class="s-title">Pet Boarding</div>
+        <p class="s-desc">Safe, comfortable overnight and extended stays. Your pet enjoys a home away from home with individual attention and care.</p>
+      </div>
+
+      <!-- 2 -->
+      <div class="service-card">
+        <div class="s-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <div class="s-title">Day Care</div>
+        <p class="s-desc">Drop off your pet in the morning and pick them up in the evening — fully played, fed, and relaxed. Perfect for busy weekdays.</p>
+      </div>
+
+      <!-- 3 -->
+      <div class="service-card">
+        <div class="s-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/>
+          </svg>
+        </div>
+        <div class="s-title">Pet Grooming</div>
+        <p class="s-desc">From baths and blow-dries to nail trimming and coat styling — your pet looks and feels their absolute best.</p>
+      </div>
+
+      <!-- 4 -->
+      <div class="service-card">
+        <div class="s-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+          </svg>
+        </div>
+        <div class="s-title">Training</div>
+        <p class="s-desc">Positive-reinforcement training to help your pet build good habits, socialize well, and respond to basic commands with ease.</p>
+      </div>
+
+      <!-- 5 -->
+      <div class="service-card">
+        <div class="s-icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93l-1.41 1.41M4.93 4.93l1.41 1.41M12 2v2m0 16v2m7.07-5.07l-1.41-1.41M4.93 19.07l1.41-1.41M22 12h-2M4 12H2"/>
+          </svg>
+        </div>
+        <div class="s-title">Home Visits</div>
+        <p class="s-desc">Can't bring your pet to us? We come to you. Scheduled home visits for feeding, walks, playtime and wellness checks.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║           WHY CHOOSE US          ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section class="why-section" style="background:var(--cream);">
+  <div class="container">
+    <div class="why-header">
+      <span class="tag">Why Choose Us</span>
+      <h2 class="section-title">The Preethi Difference</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-num">4.9★</div>
+        <div class="why-lbl">Google Rating</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">500+</div>
+        <div class="why-lbl">Pets Cared For</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">7 Days</div>
+        <div class="why-lbl">Always Open</div>
+      </div>
+      <div class="why-card">
+        <div class="why-num">100%</div>
+        <div class="why-lbl">Love Guaranteed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║            CONTACT              ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<section id="contact" style="background:var(--stone);">
+  <div class="container">
+    <div class="contact-header">
+      <span class="tag">Contact Us</span>
+      <h2 class="section-title">Let's Talk About<br/>Your Pet</h2>
+      <p class="section-sub">Ready to book a service or ask a quick question? Reach out anytime — we'd love to meet your furry friend and help you choose the right care.</p>
+    </div>
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="contact-info">
+        <p style="color:var(--muted);font-size:.9rem;line-height:1.6;margin-bottom:4px;"></p>
+        <div class="contact-item">
+          <div class="ci-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ci-label">Location</div>
+            <div class="ci-val">WP2C+VMQ, Bengaluru,<br/>Karnataka 560035, India</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3a6351" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+          </div>
+          <div>
+            <div class="ci-label">Working Hours</div>
+            <div class="ci-val">Monday – Sunday<br/>8:00 AM – 8:00 PM</div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div style="margin-top:8px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(58,99,81,.12);">
+          <iframe
+            title="Preethi Pet Care Location"
+            width="100%"
+            height="160"
+            style="border:0;display:block;"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Preethi+Pet+Care,Bengaluru,Karnataka&output=embed"
+          ></iframe>
+        </div>
+      </div>
+
+      <!-- Direct Contact Actions -->
+      <div class="contact-form">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;margin-bottom:16px;color:var(--text);">Reach Us Instantly</h3>
+        <div style="display:flex;flex-direction:column;gap:14px;">
+          <a href="tel:+919739200678" class="btn btn-primary" style="justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .73h3a2 2 0 012 1.72c.13 1 .36 1.98.71 2.92a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.91.7A2 2 0 0122 16.92z"/></svg>
+            Call +91 97392 00678
+          </a>
+          <a href="https://wa.me/919739200678" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 10-16.13 3.76L4 21l5.9-1.55A8.5 8.5 0 1021 11.5z"/></svg>
+            WhatsApp Chat
+          </a>
+          <a href="https://instagram.com/preethi_petcare" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="justify-content:center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Open Instagram
+          </a>
+        </div>
+        <div style="margin-top:18px;background:var(--green-lt);border:1px solid rgba(58,99,81,.2);border-radius:8px;padding:12px 14px;color:var(--green);font-size:.86rem;">
+          For faster response, call or WhatsApp between 8:00 AM and 8:00 PM.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ╔══════════════════════════════════╗ -->
+<!-- ║             FOOTER              ║ -->
+<!-- ╚══════════════════════════════════╝ -->
+<footer>
+  <div class="container">
+    <div class="footer-logo" style="display:inline-flex;align-items:center;gap:10px;">
+      <span style="width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.08);display:inline-flex;align-items:center;justify-content:center;" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="30" cy="30" rx="10" ry="14" transform="rotate(-18 30 30)" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="46" cy="20" rx="9" ry="12" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="62" cy="20" rx="9" ry="12" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="78" cy="30" rx="10" ry="14" transform="rotate(18 78 30)" fill="rgba(255,255,255,.88)"/>
+          <ellipse cx="54" cy="58" rx="24" ry="20" fill="rgba(255,255,255,.95)"/>
+        </svg>
+      </span>
+      <span>Preethi Pet Care</span>
+    </div>
+    <p style="font-size:.83rem;color:rgba(255,255,255,.45);max-width:360px;margin:0 auto;">Pawsitivley the best care around</p>
+    <ul class="footer-links">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="social-links">
+      <a href="https://instagram.com/preethi_petcare" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="tel:+919739200678" class="social-link" aria-label="Phone">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 .73h3a2 2 0 012 1.72c.13 1 .36 1.98.71 2.92a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.91.7A2 2 0 0122 16.92z"/></svg>
+      </a>
+    </div>
+    <div class="footer-divider"></div>
+    <p class="footer-copy">© 2026 Preethi Pet Care, Bengaluru. All rights reserved.</p>
+  </div>
+</footer>
+
+
+<script>
+  // Mobile menu toggle
+  function toggleMenu() {
+    const m = document.getElementById('mob-menu');
+    m.style.display = m.style.display === 'none' ? 'block' : 'none';
+  }
+
+  // Navbar active link highlight on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 100) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--green)' : '';
+      a.style.fontWeight = a.getAttribute('href') === '#' + current ? '500' : '';
+    });
+  });
+
+  // Intersection Observer — fade-in cards
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-card, .contact-item').forEach((el, i) => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = `opacity .5s ease ${i * 0.07}s, transform .5s ease ${i * 0.07}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
